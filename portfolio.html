@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | ADE-RICHHY BRANDING</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/mobile-nav.js" defer></script>
+  <style>
+    body { background: #f7f7fa; font-family: Inter, Arial, sans-serif; margin: 0; }
+    .portfolio-header { background: gold; color: #fff; padding: 2rem 0 1rem 0; text-align: center;font-weight: bolder; }
+    .portfolio-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .portfolio-header p { font-size: 1.15rem; opacity: 0.9; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+    }
+    .portfolio-item {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s;
+    }
+    .portfolio-item:hover { box-shadow: 0 8px 32px rgba(11,94,215,0.12); }
+    .portfolio-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .portfolio-info {
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .portfolio-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .portfolio-desc { font-size: 1rem; color: #444; margin-bottom: 0.5rem; }
+    .portfolio-cta {
+      text-align: center;
+      margin: 3rem 0 2rem 0;
+    }
+    .portfolio-cta a {
+      display: inline-block;
+      background: goldenrod;
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+    .portfolio-cta a:hover { background: #093e9c; }
+    .download-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: #0b5ed7;
+      color: #fff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: center;
+    }
+    @media (max-width: 700px) {
+      .portfolio-header h1 { font-size: 1.7rem; }
+      .portfolio-grid { gap: 1rem; }
+      .portfolio-item { border-radius: 8px; }
+      .portfolio-img { height: 120px; }
+    }
+    
+
+  </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <div class="brand">
+                <div class="brand__logo"><img src="Images/Ade Richhy Logo 2.jpg" alt="ADE-RICHHY Logo"></div>
+                <div class="brand__name">ADE-RICHHY</div>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span style="font-size:2rem;line-height:1;">&#9776;</span>
+            </button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="service.html">Services</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="cta">Contact</a>
+            </div>
+        </nav>
+    </header>
+    
+    <nav class="mobile-nav">
+        <div class="mobile-nav-links">
+            <a href="index.html" aria-label="Home">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="service.html" aria-label="Services">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M14.5 18.5h-5v-5h5v5zm-1-4h-3v3h3v-3zm6.5 4h-5v-5h5v5zm-1-4h-3v3h3v-3zm-10 4h-5v-5h5v5zm-1-4h-3v3h3v-3zm11-6h-5v-5h5v5zm-1-4h-3v3h3v-3zm-10 4h-5v-5h5v5zm-1-4h-3v3h3v-3z"/>
+                </svg>
+                <span>Services</span>
+            </a>
+            <a href="portfolio.html" aria-label="Portfolio">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9l-4 4h-4v-4l4-4 4 4z"/>
+                </svg>
+                <span>Portfolio</span>
+            </a>
+            <a href="about.html" aria-label="About">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                </svg>
+                <span>About</span>
+            </a>
+            <a href="contact.html" aria-label="Contact" class="cta">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </nav>
+  <header class="portfolio-header">
+    <h1 style="font-weight: bolder;font-family: Georgia, 'Times New Roman', Times, serif; text-decoration: underline overline; color: black;">OUR PORTFOLIO</h1>
+    <p style="font-size: xx-large; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">Explore some of our best work in branding, graphics, web, photography, and video.</p>
+  </header>
+  <main>
+    
+    <section class="portfolio-section">
+      <h2 style="text-align:center;color:#0b5ed7;margin-bottom:1.5rem;">Graphics Design (Flyers and Banner)</h2>
+      <div class="portfolio-grid" id="flyers-grid">
+        <!-- Flyer items here -->
+        <div class="portfolio-item" data-title="Business Promo Flyer" data-img="Images/Looking for a Graphics designer_ We are also….jpg" data-desc="Eye-catching flyer designed to boost business visibility and attract new clients.">
+          <a href="Images/Looking for a Graphics designer_ We are also….jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Looking for a Graphics designer_ We are also….jpg" alt="Business Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Looking for a Graphics designer_ We are also….jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Business Promo Flyer</div>
+            </a>
+            <div class="portfolio-desc">Eye-catching flyer designed to boost business visibility and attract new clients.</div>
+            <a href="Images/Looking for a Graphics designer_ We are also….jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="WordPress Developer Flyer" data-img="Images/Dotsquares – Leading WordPress Developer & Web….jpg" data-desc="Professional flyer for web development services, crafted for digital impact.">
+          <a href="Images/Dotsquares – Leading WordPress Developer & Web….jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Dotsquares – Leading WordPress Developer & Web….jpg" alt="WordPress Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Dotsquares – Leading WordPress Developer & Web….jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">WordPress Developer Flyer</div>
+            </a>
+            <div class="portfolio-desc">Professional flyer for web development services, crafted for digital impact.</div>
+            <a href="Images/Dotsquares – Leading WordPress Developer & Web….jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Tech Event Flyer" data-img="Images/Discover the power of JSON in web development! Our….jpg" data-desc="Modern flyer for tech events, featuring bold graphics and clear messaging.">
+          <a href="Images/Discover the power of JSON in web development! Our….jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Discover the power of JSON in web development! Our….jpg" alt="JSON Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Discover the power of JSON in web development! Our….jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Tech Event Flyer</div>
+            </a>
+            <div class="portfolio-desc">Modern flyer for tech events, featuring bold graphics and clear messaging.</div>
+            <a href="Images/Discover the power of JSON in web development! Our….jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Curriculum Vitae Flyer" data-img="Images/Curriculum Vitae 2020, Oscar Bohorquez.jpg" data-desc="Elegant CV flyer layout for professionals seeking to stand out.">
+          <a href="Images/Curriculum Vitae 2020, Oscar Bohorquez.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Curriculum Vitae 2020, Oscar Bohorquez.jpg" alt="CV Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Curriculum Vitae 2020, Oscar Bohorquez.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Curriculum Vitae Flyer</div>
+            </a>
+            <div class="portfolio-desc">Elegant CV flyer layout for professionals seeking to stand out.</div>
+            <a href="Images/Curriculum Vitae 2020, Oscar Bohorquez.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Portfolio Showcase Flyer" data-img="Images/EKA RIYAN'S PORTFOLIO __ Behance.jpg" data-desc="Creative flyer highlighting portfolio pieces for maximum impact.">
+          <a href="Images/EKA RIYAN'S PORTFOLIO __ Behance.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/EKA RIYAN'S PORTFOLIO __ Behance.jpg" alt="Portfolio Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/EKA RIYAN'S PORTFOLIO __ Behance.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Portfolio Showcase Flyer</div>
+            </a>
+            <div class="portfolio-desc">Creative flyer highlighting portfolio pieces for maximum impact.</div>
+            <a href="Images/EKA RIYAN'S PORTFOLIO __ Behance.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Responsive Design Flyer" data-img="Images/How to Create a Responsive Portfolio Website using….jpg" data-desc="Flyer promoting responsive web design services for all devices.">
+          <a href="Images/How to Create a Responsive Portfolio Website using….jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/How to Create a Responsive Portfolio Website using….jpg" alt="Responsive Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/How to Create a Responsive Portfolio Website using….jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Responsive Design Flyer</div>
+            </a>
+            <div class="portfolio-desc">Flyer promoting responsive web design services for all devices.</div>
+            <a href="Images/How to Create a Responsive Portfolio Website using….jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Brand Identity Flyer" data-img="Images/Portfolio.jpg" data-desc="Distinctive flyer for brand identity and creative marketing campaigns.">
+          <a href="Images/Portfolio.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Portfolio.jpg" alt="Brand Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Portfolio.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Brand Identity Flyer</div>
+            </a>
+            <div class="portfolio-desc">Distinctive flyer for brand identity and creative marketing campaigns.</div>
+            <a href="Images/Portfolio.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Web Competition Flyer" data-img="Images/web comp..jpg" data-desc="Dynamic flyer for web competitions, designed to engage and inspire.">
+          <a href="Images/web comp..jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/web comp..jpg" alt="Web Competition Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/web comp..jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Web Competition Flyer</div>
+            </a>
+            <div class="portfolio-desc">Dynamic flyer for web competitions, designed to engage and inspire.</div>
+            <a href="Images/web comp..jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Beauty Salon Photography" data-img="Images/Beauty Salon Design.jpg" data-desc="Professional salon photography capturing beauty, style, and atmosphere.">
+          <a href="Images/Beauty Salon Design.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Beauty Salon Design.jpg" alt="Beauty Salon Photography" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Beauty Salon Design.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Beauty Salon Photography</div>
+            </a>
+            <div class="portfolio-desc">Professional salon photography capturing beauty, style, and atmosphere.</div>
+            <a href="Images/Beauty Salon Design.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Barbershop Session" data-img="Images/Barber Shop.jpg" data-desc="Barbershop photography highlighting classic and modern grooming styles.">
+          <a href="Images/Barber Shop.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Barber Shop.jpg" alt="Barbershop Session" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Barber Shop.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Barbershop Session</div>
+            </a>
+            <div class="portfolio-desc">Barbershop photography highlighting classic and modern grooming styles.</div>
+            <a href="Images/Barber Shop.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Fashion Photography" data-img="Images/Fashion.jpg" data-desc="High-end fashion photography showcasing style, elegance, and creativity.">
+          <a href="Images/Fashion.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Fashion.jpg" alt="Fashion Photography" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Fashion.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Fashion Photography</div>
+            </a>
+            <div class="portfolio-desc">High-end fashion photography showcasing style, elegance, and creativity.</div>
+            <a href="Images/Fashion.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Fashion Designer Shoot" data-img="Images/Fashion Designer flyer.jpg" data-desc="Creative shoot for fashion designers, highlighting unique designs and concepts.">
+          <a href="Images/Fashion Designer flyer.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Fashion Designer flyer.jpg" alt="Fashion Designer Shoot" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Fashion Designer flyer.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Fashion Designer Shoot</div>
+            </a>
+            <div class="portfolio-desc">Creative shoot for fashion designers, highlighting unique designs and concepts.</div>
+            <a href="Images/Fashion Designer flyer.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Food Photography" data-img="Images/Food job.jpg" data-desc="Delicious food photography for restaurants, chefs, and culinary brands.">
+          <a href="Images/Food job.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Food job.jpg" alt="Food Photography" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Food job.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Food Photography</div>
+            </a>
+            <div class="portfolio-desc">Delicious food photography for restaurants, chefs, and culinary brands.</div>
+            <a href="Images/Food job.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Modern Home Shoot" data-img="Images/Modern Home.jpg" data-desc="Interior and exterior photography for modern homes and real estate.">
+          <a href="Images/Modern Home.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Modern Home.jpg" alt="Modern Home Shoot" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Modern Home.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Modern Home Shoot</div>
+            </a>
+            <div class="portfolio-desc">Interior and exterior photography for modern homes and real estate.</div>
+            <a href="Images/Modern Home.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Portrait Session" data-img="Images/Smith.jpg" data-desc="Professional portrait photography for individuals, families, and teams.">
+          <a href="Images/Smith.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Smith.jpg" alt="Portrait Session" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Smith.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Portrait Session</div>
+            </a>
+            <div class="portfolio-desc">Professional portrait photography for individuals, families, and teams.</div>
+            <a href="Images/Smith.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- tools marquee -->
+    <section class="tool-marquee">
+      <div class="marquee-wrap">
+        <div class="marquee-track--scroll" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="tool"><div class="tool-icon" style="background:#6C2E91">CD</div><div class="tool-name">CorelDraw</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#31A8FF">Ps</div><div class="tool-name">Photoshop</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#FF9A00">Ai</div><div class="tool-name">Illustrator</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#007ACC">VS</div><div class="tool-name">VS Code</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#00C4CC">Cv</div><div class="tool-name">Canva</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#4CAF50">PP</div><div class="tool-name">Photo Paint</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#217346">X</div><div class="tool-name">Excel</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#2B579A">W</div><div class="tool-name">Word</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#D24726">P</div><div class="tool-name">PowerPoint</div></div>
+          </div>
+          <div class="marquee-track">
+            <div class="tool"><div class="tool-icon" style="background:#6C2E91">CD</div><div class="tool-name">CorelDraw</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#31A8FF">Ps</div><div class="tool-name">Photoshop</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#FF9A00">Ai</div><div class="tool-name">Illustrator</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#007ACC">VS</div><div class="tool-name">VS Code</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#00C4CC">Cv</div><div class="tool-name">Canva</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#4CAF50">PP</div><div class="tool-name">Photo Paint</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#217346">X</div><div class="tool-name">Excel</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#2B579A">W</div><div class="tool-name">Word</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#D24726">P</div><div class="tool-name">PowerPoint</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="portfolio-section">
+      <h2 style="text-align:center;color:#0b5ed7;margin-bottom:1.5rem;">Photography & Photoshoot</h2>
+      <div class="portfolio-grid" id="photo-grid">
+        <div class="portfolio-item" data-title="Photoshoot" data-img="Images/Photoshoot.jpg" data-desc="Professional photoshoots and editing for brands, products, and people.">
+          <a href="Images/Photoshoot.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Photoshoot.jpg" alt="Photoshoot" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Photoshoot.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Photoshoot</div>
+            </a>
+            <div class="portfolio-desc">Professional photoshoots and editing for brands, products, and people.</div>
+            <a href="Images/Photoshoot.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Photoshoot Session" data-img="Images/Photoshoot 2.jpg" data-desc="Capturing memorable moments with creative direction and expert retouching.">
+          <a href="Images/Photoshoot 2.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Photoshoot 2.jpg" alt="Photoshoot Session" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Photoshoot 2.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Photoshoot Session</div>
+            </a>
+            <div class="portfolio-desc">Capturing memorable moments with creative direction and expert retouching.</div>
+            <a href="Images/Photoshoot 2.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Photography Flyer" data-img="Images/Photography flyer design 📌CONTACT US TODAY Let's….jpg" data-desc="Promotional flyer for photography services, designed to attract and engage clients.">
+          <a href="Images/Photography flyer design 📌CONTACT US TODAY Let's….jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Photography flyer design 📌CONTACT US TODAY Let's….jpg" alt="Photography Flyer" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Photography flyer design 📌CONTACT US TODAY Let's….jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Photography Flyer</div>
+            </a>
+            <div class="portfolio-desc">Promotional flyer for photography services, designed to attract and engage clients.</div>
+            <a href="Images/Photography flyer design 📌CONTACT US TODAY Let's….jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Photography Template" data-img="Images/Photography Flyer Template….jpg" data-desc="Versatile flyer template for photographers and studios, ready for customization.">
+          <a href="Images/Photography Flyer Template….jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Photography Flyer Template….jpg" alt="Photography Template" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Photography Flyer Template….jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Photography Template</div>
+            </a>
+            <div class="portfolio-desc">Versatile flyer template for photographers and studios, ready for customization.</div>
+            <a href="Images/Photography Flyer Template….jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Night Life" data-img="Images/Night Life.jpg" data-desc="Vibrant nightlife photography, perfect for clubs, parties, and events.">
+          <a href="Images/Night Life.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Night Life.jpg" alt="Night Life" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Night Life.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Night Life</div>
+            </a>
+            <div class="portfolio-desc">Vibrant nightlife photography, perfect for clubs, parties, and events.</div>
+            <a href="Images/Night Life.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Divas Night" data-img="Images/Divas Night.jpg" data-desc="Event photography capturing the energy and glamour of special occasions.">
+          <a href="Images/Divas Night.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Divas Night.jpg" alt="Divas Night" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Divas Night.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Divas Night</div>
+            </a>
+            <div class="portfolio-desc">Event photography capturing the energy and glamour of special occasions.</div>
+            <a href="Images/Divas Night.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="portfolio-section">
+      <h2 style="text-align:center;color:#0b5ed7;margin-bottom:1.5rem;">Coding Projects</h2>
+      <div class="portfolio-grid" id="coding-grid">
+        <div class="portfolio-item" data-title="Developer at Work" data-img="Images/developer coding wallpaper.jpg" data-desc="Capturing the essence of modern coding and software development.">
+          <a href="Images/developer coding wallpaper.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/developer coding wallpaper.jpg" alt="Developer Coding" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/developer coding wallpaper.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Developer at Work</div>
+            </a>
+            <div class="portfolio-desc">Capturing the essence of modern coding and software development.</div>
+            <a href="Images/developer coding wallpaper.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Creative Coding" data-img="Images/Coding background.jpg" data-desc="A vibrant coding scene showcasing creativity and technical skill.">
+          <a href="Images/Coding background.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Coding background.jpg" alt="Coding Background" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Coding background.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Creative Coding</div>
+            </a>
+            <div class="portfolio-desc">A vibrant coding scene showcasing creativity and technical skill.</div>
+            <a href="Images/Coding background.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Web Development Portfolio" data-img="Images/Web development portfolio website_ meshgradients….jpg" data-desc="Showcasing advanced web development with modern design trends.">
+          <a href="Images/Web development portfolio website_ meshgradients….jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Web development portfolio website_ meshgradients….jpg" alt="Web Dev Portfolio" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Web development portfolio website_ meshgradients….jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Web Development Portfolio</div>
+            </a>
+            <div class="portfolio-desc">Showcasing advanced web development with modern design trends.</div>
+            <a href="Images/Web development portfolio website_ meshgradients….jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Full Stack Project" data-img="Images/web dev..jpg" data-desc="A complete web solution from backend to frontend, built for performance.">
+          <a href="Images/web dev..jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/web dev..jpg" alt="Web Dev Project" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/web dev..jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Full Stack Project</div>
+            </a>
+            <div class="portfolio-desc">A complete web solution from backend to frontend, built for performance.</div>
+            <a href="Images/web dev..jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Code Inspiration" data-img="Images/babe code.jpg" data-desc="Empowering the next generation of coders with creativity and style.">
+          <a href="Images/babe code.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/babe code.jpg" alt="Babe Code" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/babe code.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Code Inspiration</div>
+            </a>
+            <div class="portfolio-desc">Empowering the next generation of coders with creativity and style.</div>
+            <a href="Images/babe code.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+        <div class="portfolio-item" data-title="Web Design Excellence" data-img="Images/Web design.jpg" data-desc="Award-winning web design for brands that want to stand out online.">
+          <a href="Images/Web design.jpg" target="_blank" rel="noopener" style="text-decoration:none;">
+            <img src="Images/Web design.jpg" alt="Web Design Project" class="portfolio-img">
+          </a>
+          <div class="portfolio-info">
+            <a href="Images/Web design.jpg" target="_blank" rel="noopener" style="color:#0b5ed7;text-decoration:none;font-weight:600;font-size:1.1rem;">
+              <div class="portfolio-title">Web Design Excellence</div>
+            </a>
+            <div class="portfolio-desc">Award-winning web design for brands that want to stand out online.</div>
+            <a href="Images/Web design.jpg" download class="download-btn">Download</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="portfolio-cta">
+      <a href="contact.html">Get a Quote</a>
+    </div>
+    <!-- Modal Popup -->
+    <div id="portfolio-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center;">
+      <div style="background:#fff;border-radius:16px;max-width:420px;width:90vw;padding:2rem;box-shadow:0 8px 32px rgba(0,0,0,0.18);position:relative;text-align:center;">
+        <img id="modal-img" src="" alt="Portfolio Large" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px;">
+        <h3 id="modal-title" style="margin:1rem 0 0.5rem 0;color:#0b5ed7;font-size:1.3rem;"></h3>
+        <p id="modal-desc" style="color:#333;font-size:1rem;margin-bottom:1.5rem;"></p>
+        <button onclick="document.getElementById('portfolio-modal').style.display='none'" style="background:#0b5ed7;color:#fff;padding:0.7rem 2rem;border:none;border-radius:8px;font-weight:600;cursor:pointer;">Close</button>
+      </div>
+    </div>
+    <script>
+      // Modal popup logic
+      document.querySelectorAll('.portfolio-item').forEach(function(item){
+        item.addEventListener('click',function(){
+          document.getElementById('modal-img').src = item.getAttribute('data-img');
+          document.getElementById('modal-title').textContent = item.getAttribute('data-title');
+          document.getElementById('modal-desc').textContent = item.getAttribute('data-desc');
+          document.getElementById('portfolio-modal').style.display = 'flex';
+        });
+      });
+      document.getElementById('portfolio-modal').addEventListener('click',function(e){
+        if(e.target === this){ this.style.display='none'; }
+      });
+    </script>
+  </main>
+  <footer style="background:#0b5ed7;color:#fff;padding:2rem 0;margin-top:3rem;text-align:center;">
+    <div style="max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
+      <div style="flex:1;min-width:220px;text-align:left;">
+        <h3 style="margin-bottom:0.5rem;">ADE-RICHHY BRANDING</h3>
+        <small>&copy; 2025 All rights reserved.</small>
+      </div>
+      <div style="flex:1;min-width:220px;text-align:center;">
+        <span>Contact:</span><br>
+        <a href="mailto:yourbrand@gmail.com" style="color:#fff;text-decoration:underline;">sundayrichardadewale@gmail.com</a><br>
+        <a href="https://wa.me/2349068060852" target="_blank" title="WhatsApp" style="color:#25D366;font-size:1.5rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.3rem;">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.678 4.607 1.963 6.563L4 29l7.625-2.463A12.96 12.96 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.963 0-3.857-.537-5.5-1.563l-.393-.236-4.5 1.453 1.5-4.393-.256-.406C6.537 18.857 6 16.963 6 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.5-7.5c-.303-.15-1.793-.885-2.07-.986-.277-.102-.479-.15-.68.15-.202.299-.78.986-.956 1.188-.176.201-.352.225-.654.075-.303-.15-1.279-.472-2.438-1.504-.902-.803-1.51-1.793-1.688-2.096-.176-.301-.019-.464.132-.614.135-.134.303-.352.454-.528.151-.176.202-.301.303-.502.101-.201.05-.377-.025-.528-.075-.15-.68-1.638-.931-2.244-.245-.59-.494-.509-.68-.519-.176-.009-.377-.011-.578-.011-.201 0-.528.075-.805.377-.277.301-1.057 1.033-1.057 2.522 0 1.489 1.083 2.927 1.233 3.131.151.201 2.134 3.264 5.178 4.445.724.312 1.288.499 1.729.638.726.232 1.387.199 1.909.121.583-.086 1.793-.732 2.047-1.439.254-.707.254-1.313.178-1.439-.075-.126-.277-.201-.58-.352z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div style="flex:1;min-width:500px">
+        <span>Payment Options:</span><br>
+        <span style="display:inline-flex;align-items:center;gap:0.5rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1M2 7h20M2 7v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7M6 17v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#003087"/><path d="M23.5 11.5c-.2-.2-.5-.2-.7 0l-7.3 7.3-3.3-3.3c-.2-.2-.5-.2-.7 0s-.2.5 0 .7l3.7 3.7c.2.2.5.2.7 0l7.7-7.7c.2-.2.2-.5 0-.7z" fill="#fff"/></svg>
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#f7931a"/><path d="M21.5 13.5c0-2.2-1.8-4-4-4s-4 1.8-4 4c0 1.7 1.1 3.1 2.7 3.7v2.3h2.6v-2.3c1.6-.6 2.7-2 2.7-3.7z" fill="#fff"/></svg>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

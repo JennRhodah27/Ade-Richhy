@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | ADE-RICHHY BRANDING</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/mobile-nav.js" defer></script>
+  <style>
+    body { background: #f7f7fa; font-family: Inter, Arial, sans-serif; margin: 0; }
+    .services-hero {
+      background: linear-gradient(90deg,gold 60%,#2e2838 100%);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1rem 2rem 1rem;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 4px 24px rgba(11,94,215,0.08);
+    }
+    .services-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.7rem;
+      font-family: 'Segoe UI',Arial,sans-serif;
+    }
+    .services-hero p {
+      font-size: 1.15rem;
+      opacity: 0.95;
+      margin-bottom: 0.5rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+    }
+    .service-card {
+      background: #efeb65;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 2.2rem 1.2rem 1.5rem 1.2rem;
+      text-align: center;
+      transition: box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .service-card:hover { box-shadow: 0 8px 32px rgba(11,94,215,0.12); }
+    .service-icon {
+      font-size: 2.7rem;
+      margin-bottom: 1rem;
+      color: #0b5ed7;
+      background: #dbbd39;
+      border-radius: 50%;
+      padding: 0.7rem;
+      box-shadow: 0 2px 8px rgba(11,94,215,0.08);
+      display: inline-block;
+    }
+    .service-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #222;
+    }
+    .service-desc {
+      font-size: 1.05rem;
+      color: #444;
+      margin-bottom: 0.7rem;
+    }
+    .service-card a {
+      display: inline-block;
+      background:gold;
+      color: #fff;
+      padding: 0.7rem 1.7rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 0.7rem;
+      transition: background 0.2s;
+    }
+    .service-card a:hover { background: #7c3aed; }
+    @media (max-width: 700px) {
+      .services-hero h1 { font-size: 1.7rem; }
+      .services-grid { gap: 1rem; }
+      .service-card { border-radius: 8px; padding: 1.2rem 0.5rem; }
+      .service-icon { font-size: 2rem; }
+    }
+    .site-header {
+      background: #fff;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand__logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0b5ed7, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d3c507;
+      font-weight: 700;
+    }
+    .brand__name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #333;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .nav-links a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+    .nav-links a:hover {
+      color: #0b5ed7;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      bottom: -3px;
+      left: 0;
+      background: #0b5ed7;
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #0b5ed7;
+      font-size: 2rem;
+      cursor: pointer;
+      margin-left: auto;
+    }
+    @media (max-width: 700px) {
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+      }
+      .nav-links.nav-open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+    .mobile-nav {
+      display: none;
+      background: #fff;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-top: 1px solid #eaeaea;
+      z-index: 1000;
+    }
+    .mobile-nav-links {
+      display: flex;
+      justify-content: space-around;
+      padding: 0.8rem 0;
+    }
+    .mobile-nav-links a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .mobile-nav-links a svg {
+      margin-bottom: 0.3rem;
+      fill: #0b5ed7;
+    }
+    @media (max-width: 700px) {
+      .mobile-nav {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <div class="brand">
+                <div class="brand__logo"><img src="Images/Ade Richhy Logo 2.jpg" alt="ADE-RICHHY Logo"></div>
+                <div class="brand__name">ADE-RICHHY</div>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span style="font-size:2rem;line-height:1;">&#9776;</span>
+            </button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="service.html">Services</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="cta">Contact</a>
+            </div>
+        </nav>
+    </header>
+  <script>
+    // Close menu when clicking a link (for mobile)
+    document.querySelectorAll('.nav-links a').forEach(function(link){
+      link.addEventListener('click',function(){
+        document.querySelector('.nav-links').classList.remove('nav-open');
+      });
+    });
+  </script>
+  <section class="services-hero">
+
+    <h1>Our Services</h1>
+  
+    <p>Discover how ADE-RICHHY BRANDING can elevate your business with creative solutions tailored for you.</p>
+    <div style="margin-top:1.5rem;display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;align-items:center;">
+      <a href="https://wa.me/2349068060852" target="_blank" title="WhatsApp" style="color:#25D366;font-size:2rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.678 4.607 1.963 6.563L4 29l7.625-2.463A12.96 12.96 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.963 0-3.857-.537-5.5-1.563l-.393-.236-4.5 1.453 1.5-4.393-.256-.406C6.537 18.857 6 16.963 6 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.5-7.5c-.303-.15-1.793-.885-2.07-.986-.277-.102-.479-.15-.68.15-.202.299-.78.986-.956 1.188-.176.201-.352.225-.654.075-.303-.15-1.279-.472-2.438-1.504-.902-.803-1.51-1.793-1.688-2.096-.176-.301-.019-.464.132-.614.135-.134.303-.352.454-.528.151-.176.202-.301.303-.502.101-.201.05-.377-.025-.528-.075-.15-.68-1.638-.931-2.244-.245-.59-.494-.509-.68-.519-.176-.009-.377-.011-.578-.011-.201 0-.528.075-.805.377-.277.301-1.057 1.033-1.057 2.522 0 1.489 1.083 2.927 1.233 3.131.151.201 2.134 3.264 5.178 4.445.724.312 1.288.499 1.729.638.726.232 1.387.199 1.909.121.583-.086 1.793-.732 2.047-1.439.254-.707.254-1.313.178-1.439-.075-.126-.277-.201-.58-.352z"/></svg>
+        WhatsApp NG
+      </a>
+      <a href="https://wa.me/18305077034" target="_blank" title="WhatsApp" style="color:#25D366;font-size:2rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.678 4.607 1.963 6.563L4 29l7.625-2.463A12.96 12.96 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.963 0-3.857-.537-5.5-1.563l-.393-.236-4.5 1.453 1.5-4.393-.256-.406C6.537 18.857 6 16.963 6 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.5-7.5c-.303-.15-1.793-.885-2.07-.986-.277-.102-.479-.15-.68.15-.202.299-.78.986-.956 1.188-.176.201-.352.225-.654.075-.303-.15-1.279-.472-2.438-1.504-.902-.803-1.51-1.793-1.688-2.096-.176-.301-.019-.464.132-.614.135-.134.303-.352.454-.528.151-.176.202-.301.303-.502.101-.201.05-.377-.025-.528-.075-.15-.68-1.638-.931-2.244-.245-.59-.494-.509-.68-.519-.176-.009-.377-.011-.578-.011-.201 0-.528.075-.805.377-.277.301-1.057 1.033-1.057 2.522 0 1.489 1.083 2.927 1.233 3.131.151.201 2.134 3.264 5.178 4.445.724.312 1.288.499 1.729.638.726.232 1.387.199 1.909.121.583-.086 1.793-.732 2.047-1.439.254-.707.254-1.313.178-1.439-.075-.126-.277-.201-.58-.352z"/></svg>
+        WhatsApp US
+      </a>
+    </div>
+  </section>
+  <marquee style="padding:12px 0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-style: normal; font-size:1.05rem; color:#0b2f5a;">ADE-RICHHY BRANDING — Believe in yourself and focus.</marquee>
+  <!-- tools marquee -->
+  <section class="tool-marquee">
+    <div class="marquee-wrap">
+      <div class="marquee-track--scroll" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="tool"><div class="tool-icon" style="background:#6C2E91">CD</div><div class="tool-name">CorelDraw</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#31A8FF">Ps</div><div class="tool-name">Photoshop</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#FF9A00">Ai</div><div class="tool-name">Illustrator</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#007ACC">VS</div><div class="tool-name">VS Code</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#00C4CC">Cv</div><div class="tool-name">Canva</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#4CAF50">PP</div><div class="tool-name">Photo Paint</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#217346">X</div><div class="tool-name">Excel</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#2B579A">W</div><div class="tool-name">Word</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#D24726">P</div><div class="tool-name">PowerPoint</div></div>
+        </div>
+        <div class="marquee-track">
+          <div class="tool"><div class="tool-icon" style="background:#6C2E91">CD</div><div class="tool-name">CorelDraw</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#31A8FF">Ps</div><div class="tool-name">Photoshop</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#FF9A00">Ai</div><div class="tool-name">Illustrator</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#007ACC">VS</div><div class="tool-name">VS Code</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#00C4CC">Cv</div><div class="tool-name">Canva</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#4CAF50">PP</div><div class="tool-name">Photo Paint</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#217346">X</div><div class="tool-name">Excel</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#2B579A">W</div><div class="tool-name">Word</div></div>
+          <div class="tool"><div class="tool-icon" style="background:#D24726">P</div><div class="tool-name">PowerPoint</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <main>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+            <circle cx="11" cy="11" r="2"/>
+          </svg>
+        </span>
+        <div class="service-title">Graphics Design & Prints</div>
+        <div class="service-desc">Custom graphics, logos, and print materials that make your brand stand out.</div>
+        <a href="contact.html">Get a Quote</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </span>
+        <div class="service-title">Photoshoot</div>
+        <div class="service-desc">Professional photoshoots for products, people, and events, with expert editing.</div>
+        <a href="contact.html">Book a Session</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/>
+            <polyline points="8 10 12 14 16 10"/>
+          </svg>
+        </span>
+        <div class="service-title">Web Development</div>
+        <div class="service-desc">Modern, responsive websites built for engagement, speed, and results.</div>
+        <a href="contact.html">Start Your Project</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </span>
+        <div class="service-title">Editing</div>
+        <div class="service-desc">Expert editing for photos, videos, and digital content to ensure perfection.</div>
+        <a href="contact.html">Request Editing</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <path d="M7 2v20"/>
+            <path d="M17 2v20"/>
+            <path d="M2 12h20"/>
+            <path d="M2 7h5"/>
+            <path d="M2 17h5"/>
+            <path d="M17 17h5"/>
+            <path d="M17 7h5"/>
+          </svg>
+        </span>
+        <div class="service-title">Video Editing</div>
+        <div class="service-desc">Creative video editing and production to tell your story visually.</div>
+        <a href="contact.html">Get Started</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7h-4V4c0-1.1-.9-2-2-2h-4C8.9 2 8 2.9 8 4v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2z"/>
+            <line x1="12" y1="12" x2="12" y2="17"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </span>
+        <div class="service-title">Brand Consulting</div>
+        <div class="service-desc">Strategic brand advice and creative direction to help your business grow.</div>
+        <a href="contact.html">Consult Now</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M8 4v16"/>
+            <path d="M16 4v16"/>
+            <circle cx="12" cy="10" r="2"/>
+            <path d="M8 15h8"/>
+          </svg>
+        </span>
+        <div class="service-title">ID Cards — Design & Production</div>
+        <div class="service-desc">Edit and create any kind of ID cards: staff, membership, event passes. We deliver print-ready layouts and production-ready files for lamination or digital use.</div>
+        <a href="contact.html">Order ID Cards</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2"/>
+            <path d="M12 14v2"/>
+            <path d="M4 8l2 2"/>
+            <path d="M16 18l2 2"/>
+            <path d="M2 12h2"/>
+            <path d="M14 12h2"/>
+            <path d="M8 4l2 2"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M18 16l2 2"/>
+          </svg>
+        </span>
+        <div class="service-title">Talking Images</div>
+        <div class="service-desc">Bring photos to life — animate faces and add voiceovers so images appear to talk. Great for social posts, presentations, and interactive content.</div>
+        <a href="contact.html">Create Talking Image</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <line x1="7" y1="2" x2="7" y2="22"/>
+            <line x1="17" y1="2" x2="17" y2="22"/>
+            <path d="M2 12h20"/>
+            <path d="M12 7l3 5-3 5"/>
+          </svg>
+        </span>
+        <div class="service-title">Image to Video</div>
+        <div class="service-desc">Convert still pictures into dynamic videos with motion, transitions, and background audio — ideal for promos, reels, and ads.</div>
+        <a href="contact.html">Convert Now</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 10l5 5-5 5"/>
+            <rect x="3" y="4" width="14" height="16" rx="2" ry="2"/>
+            <path d="M7 8h6"/>
+            <path d="M7 12h6"/>
+            <path d="M7 16h6"/>
+          </svg>
+        </span>
+        <div class="service-title">Video Call Support</div>
+        <div class="service-desc">We run and manage professional video calls on Zoom, Google Meet, Teams, or WhatsApp — including screen sharing, recording, and live moderation.</div>
+        <a href="contact.html">Book Support</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="16" y2="17"/>
+            <line x1="10" y1="9" x2="14" y2="9"/>
+          </svg>
+        </span>
+        <div class="service-title">Document Creation</div>
+        <div class="service-desc">Professional document services: CVs, proposals, brochures, editable templates, and formatted files ready for print or distribution.</div>
+        <a href="contact.html">Get Documents</a>
+      </div>
+    </div>
+     <section style="max-width:520px;margin:2.5rem auto 0 auto;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(11,94,215,0.08);padding:2rem 1.2rem;text-align:center;">
+    <h2 style="color:#0b5ed7;margin-bottom:1rem;">Payment Options</h2>
+    <div style="text-align:left;margin-bottom:1.2rem;">
+      <span style="display:inline-flex;align-items:center;gap:0.5rem;font-size:1.2rem;color:#0b5ed7;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1M2 7h20M2 7v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7M6 17v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <strong>Bank Transfer & Online Banking:</strong>
+      </span><br>
+      <strong>Opay:</strong><br>
+      Account Name: ADE-RICHHY BRANDING<br>
+      Account Number: 9068060852<br>
+      <strong>Moniepoint:</strong><br>
+      Account Name: ADE-RICHHY BRANDING<br>
+      Account Number: 9068060852<br>
+      <small>You can pay via your bank's mobile app or online banking using any of the account details above.</small>
+    </div>
+    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin-bottom:1.2rem;">
+      <input type="hidden" name="business" value="your-paypal-email@example.com">
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="item_name" value="Branding Service">
+      <input type="hidden" name="amount" value="50.00">
+      <input type="hidden" name="currency_code" value="USD">
+      <button type="submit" style="background:#0b5ed7;color:#fff;padding:0.7rem 2rem;border-radius:8px;border:none;font-weight:600;cursor:pointer;margin-top:0.5rem;">
+        Pay with PayPal
+      </button>
+    </form>
+    <div style="text-align:left;margin-bottom:1.2rem;">
+      <strong>Bitcoin:</strong><br>
+      Wallet Address: <span style="font-family:monospace;">bc1qw30fu9gha6rtx2dlwfa4ljkfp66w9d3lfmfqey</span><br>
+      <small>Send payment and email your transaction ID to <a href="mailto:yourbrand@gmail.com" style="color:#0b5ed7;">sundayrichardadewale@gmail.com</a></small>
+    </div>
+  </section>
+  </main>
+  <footer style="background:#0b5ed7;color:#fff;padding:2rem 0;margin-top:3rem;text-align:center;">
+    <div style="max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
+      <div style="flex:1;min-width:220px;text-align:left;">
+        <h3 style="margin-bottom:0.5rem;">ADE-RICHHY BRANDING</h3>
+        <small>&copy; 2025 All rights reserved.</small>
+      </div>
+      <div style="flex:1;min-width:220px;text-align:center;">
+        <span>Contact:</span><br>
+        <a href="mailto:yourbrand@gmail.com" style="color:#fff;text-decoration:underline;">sundayrichardadewale@gmail.com</a><br>
+        <a href="https://wa.me/2349068060852" target="_blank" title="WhatsApp" style="color:#25D366;font-size:1.5rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.3rem;">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.678 4.607 1.963 6.563L4 29l7.625-2.463A12.96 12.96 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.963 0-3.857-.537-5.5-1.563l-.393-.236-4.5 1.453 1.5-4.393-.256-.406C6.537 18.857 6 16.963 6 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.5-7.5c-.303-.15-1.793-.885-2.07-.986-.277-.102-.479-.15-.68.15-.202.299-.78.986-.956 1.188-.176.201-.352.225-.654.075-.303-.15-1.279-.472-2.438-1.504-.902-.803-1.51-1.793-1.688-2.096-.176-.301-.019-.464.132-.614.135-.134.303-.352.454-.528.151-.176.202-.301.303-.502.101-.201.05-.377-.025-.528-.075-.15-.68-1.638-.931-2.244-.245-.59-.494-.509-.68-.519-.176-.009-.377-.011-.578-.011-.201 0-.528.075-.805.377-.277.301-1.057 1.033-1.057 2.522 0 1.489 1.083 2.927 1.233 3.131.151.201 2.134 3.264 5.178 4.445.724.312 1.288.499 1.729.638.726.232 1.387.199 1.909.121.583-.086 1.793-.732 2.047-1.439.254-.707.254-1.313.178-1.439-.075-.126-.277-.201-.58-.352z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div style="flex:1;min-width:500px">
+        <span>Payment Options:</span><br>
+        <span style="display:inline-flex;align-items:center;gap:0.5rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1M2 7h20M2 7v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7M6 17v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#003087"/><path d="M23.5 11.5c-.2-.2-.5-.2-.7 0l-7.3 7.3-3.3-3.3c-.2-.2-.5-.2-.7 0s-.2.5 0 .7l3.7 3.7c.2.2.5.2.7 0l7.7-7.7c.2-.2.2-.5 0-.7z" fill="#fff"/></svg>
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#f7931a"/><path d="M21.5 13.5c0-2.2-1.8-4-4-4s-4 1.8-4 4c0 1.7 1.1 3.1 2.7 3.7v2.3h2.6v-2.3c1.6-.6 2.7-2 2.7-3.7z" fill="#fff"/></svg>
+        </span>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-nav">
+        <div class="mobile-nav-links">
+            <a href="index.html" aria-label="Home">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="service.html" aria-label="Services">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M14.5 18.5h-5v-5h5v5zm-1-4h-3v3h3v-3zm6.5 4h-5v-5h5v5zm-1-4h-3v3h3v-3zm-10 4h-5v-5h5v5zm-1-4h-3v3h3v-3zm11-6h-5v-5h5v5zm-1-4h-3v3h3v-3zm-10 4h-5v-5h5v5zm-1-4h-3v3h3v-3z"/>
+                </svg>
+                <span>Services</span>
+            </a>
+            <a href="portfolio.html" aria-label="Portfolio">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9l-4 4h-4v-4l4-4 4 4z"/>
+                </svg>
+                <span>Portfolio</span>
+            </a>
+            <a href="about.html" aria-label="About">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                </svg>
+                <span>About</span>
+            </a>
+            <a href="contact.html" aria-label="Contact" class="cta">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>

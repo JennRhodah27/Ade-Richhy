@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | ADE-RICHHY BRANDING</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/mobile-nav.js" defer></script>
+  <style>
+    body { background: linear-gradient(135deg,#e3f0ff 0%,#f7f7fa 100%); font-family: Inter, Arial, sans-serif; margin: 0; }
+    .contact-container {
+      max-width: 520px;
+      margin: 60px auto 0 auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(11,94,215,0.13);
+      padding: 2.7rem 2rem 2.2rem 2rem;
+      color: #222;
+      text-align: center;
+      border: 1px solid #e3eafc;
+    }
+    .contact-container h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: #0b5ed7;
+      font-family: 'Segoe UI',Arial,sans-serif;
+      letter-spacing: 1px;
+    }
+    .contact-container p {
+      font-size: 1.13rem;
+      margin-bottom: 2rem;
+      color: #444;
+      font-family: 'Segoe UI',Arial,sans-serif;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #cfd8dc;
+      font-size: 1rem;
+      background: #f7f7fa;
+      transition: border 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border: 1.5px solid #0b5ed7;
+      outline: none;
+      background: #e3f0ff;
+    }
+    .contact-form button {
+      padding: 0.8rem 2.2rem;
+      border-radius: 10px;
+      background: linear-gradient(90deg,#0b5ed7 60%,#7c3aed 100%);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      font-size: 1.08rem;
+      box-shadow: 0 2px 8px rgba(11,94,215,0.08);
+      transition: background 0.2s;
+    }
+    .contact-form button:hover {
+      background: linear-gradient(90deg,#7c3aed 0%,#0b5ed7 100%);
+    }
+    .contact-details {
+      margin-bottom: 2rem;
+      font-size: 1.08rem;
+      color: #333;
+      background: #f7f7fa;
+      border-radius: 12px;
+      padding: 1.2rem 0.7rem;
+      box-shadow: 0 2px 12px rgba(11,94,215,0.07);
+    }
+    .contact-details a { text-decoration: none; }
+    .contact-social {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .contact-social a {
+      color: #0b5ed7;
+      font-size: 1.7rem;
+      text-decoration: none;
+      transition: color 0.2s;
+      background: #e3f0ff;
+      border-radius: 50%;
+      padding: 0.5rem;
+      box-shadow: 0 2px 8px rgba(11,94,215,0.08);
+    }
+    .contact-social a:hover {
+      color: #fff;
+      background: #0b5ed7;
+    }
+    #successMessage, #errorMessage {
+      display:none;
+      margin-top:1.5rem;
+      font-weight:600;
+      font-size:1.1rem;
+      border-radius:8px;
+      padding:0.7rem 1.2rem;
+    }
+    #successMessage { color:#fff; background:#0b5ed7; }
+    #errorMessage { color:#fff; background:#d32f2f; }
+    @media (max-width: 600px) {
+      .contact-container { padding: 1.2rem 0.5rem; }
+      .contact-form input, .contact-form textarea { width: 100%; }
+      .contact-details { padding: 0.7rem 0.2rem; }
+    }
+  </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <div class="brand">
+                <div class="brand__logo"><img src="Images/Ade Richhy Logo 2.jpg" alt="ADE-RICHHY Logo"></div>
+                <div class="brand__name">ADE-RICHHY</div>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span style="font-size:2rem;line-height:1;">&#9776;</span>
+            </button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="service.html">Services</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="cta">Contact</a>
+            </div>
+        </nav>
+    </header>
+    
+    <nav class="mobile-nav">
+        <div class="mobile-nav-links">
+            <a href="index.html" aria-label="Home">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="service.html" aria-label="Services">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M14.5 18.5h-5v-5h5v5zm-1-4h-3v3h3v-3zm6.5 4h-5v-5h5v5zm-1-4h-3v3h3v-3zm-10 4h-5v-5h5v5zm-1-4h-3v3h3v-3zm11-6h-5v-5h5v5zm-1-4h-3v3h3v-3zm-10 4h-5v-5h5v5zm-1-4h-3v3h3v-3z"/>
+                </svg>
+                <span>Services</span>
+            </a>
+            <a href="portfolio.html" aria-label="Portfolio">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9l-4 4h-4v-4l4-4 4 4z"/>
+                </svg>
+                <span>Portfolio</span>
+            </a>
+            <a href="about.html" aria-label="About">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                </svg>
+                <span>About</span>
+            </a>
+            <a href="contact.html" aria-label="Contact" class="cta">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span>Contact</span>
+            </a>
+        </div>
+    </nav>
+  <marquee style="padding:12px 0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-style: normal; font-size:1.05rem; color:#0b2f5a;">ADE-RICHHY BRANDING — Believe in yourself and focus.</marquee>
+  <div class="contact-container">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you! Fill out the form below or reach us directly via email or social media.</p>
+    <form id="contactForm" class="contact-form" action="https://formspree.io/f/mnngkeyw" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <!-- tools marquee -->
+    <section class="tool-marquee" style="margin-top:1.2rem;">
+      <div class="marquee-wrap">
+        <div class="marquee-track--scroll" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="tool"><div class="tool-icon" style="background:#6C2E91">CD</div><div class="tool-name">CorelDraw</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#31A8FF">Ps</div><div class="tool-name">Photoshop</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#FF9A00">Ai</div><div class="tool-name">Illustrator</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#007ACC">VS</div><div class="tool-name">VS Code</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#00C4CC">Cv</div><div class="tool-name">Canva</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#4CAF50">PP</div><div class="tool-name">Photo Paint</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#217346">X</div><div class="tool-name">Excel</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#2B579A">W</div><div class="tool-name">Word</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#D24726">P</div><div class="tool-name">PowerPoint</div></div>
+          </div>
+          <div class="marquee-track">
+            <div class="tool"><div class="tool-icon" style="background:#6C2E91">CD</div><div class="tool-name">CorelDraw</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#31A8FF">Ps</div><div class="tool-name">Photoshop</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#FF9A00">Ai</div><div class="tool-name">Illustrator</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#007ACC">VS</div><div class="tool-name">VS Code</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#00C4CC">Cv</div><div class="tool-name">Canva</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#4CAF50">PP</div><div class="tool-name">Photo Paint</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#217346">X</div><div class="tool-name">Excel</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#2B579A">W</div><div class="tool-name">Word</div></div>
+            <div class="tool"><div class="tool-icon" style="background:#D24726">P</div><div class="tool-name">PowerPoint</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="successMessage">Thank you for contacting us! We'll get back to you soon.</div>
+    <div id="errorMessage">Sorry, there was a problem sending your message. Please try again or email us directly.</div>
+    
+    <!-- Rate Us Section -->
+    <div class="rate-us">
+      <h3 style="color:#0b5ed7;margin-bottom:1rem;">Rate Our Services</h3>
+      <div class="stars">
+        <button class="star-btn" data-rating="1" aria-label="Rate 1 star">★</button>
+        <button class="star-btn" data-rating="2" aria-label="Rate 2 stars">★</button>
+        <button class="star-btn" data-rating="3" aria-label="Rate 3 stars">★</button>
+        <button class="star-btn" data-rating="4" aria-label="Rate 4 stars">★</button>
+        <button class="star-btn" data-rating="5" aria-label="Rate 5 stars">★</button>
+      </div>
+      <div class="rate-note">Click to rate</div>
+      <div id="rateSuccess" style="display:none;color:#0b5ed7;margin-top:1rem;font-weight:600;">Thank you for your rating!</div>
+    </div>
+    <div class="contact-details">
+      <div><strong>Email:</strong> <a href="mailto:yourbrand@gmail.com" style="color:#0b5ed7;">sundayrichardadewale@gmail.com</a></div>
+      <div><strong>Phone:</strong> <a href="tel:+1234567890" style="color:#0b5ed7;">+234 8120095823</a></div>
+      <div><strong>Location:</strong> Lagos, Nigeria</div>
+      <div style="margin:1.5rem 0;">
+        <iframe src="https://www.google.com/maps?q=Lagos,+Nigeria&output=embed" width="100%" height="220" style="border:0;border-radius:12px;box-shadow:0 2px 12px rgba(11,94,215,0.12);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="contact-social">
+      <a href="https://facebook.com/yourbrand" target="_blank" title="Facebook" aria-label="Facebook" class="social-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.733 0-1.325.592-1.325 1.326v21.348c0 .733.592 1.326 1.325 1.326h11.495v-9.294h-3.128v-3.622h3.128v-2.672c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12v9.294h6.116c.733 0 1.325-.593 1.325-1.326v-21.349c0-.734-.592-1.326-1.325-1.326z"/></svg>
+      </a>
+      <a href="https://instagram.com/@aderichhy27" target="_blank" title="Instagram" aria-label="Instagram" class="social-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.974-.974 2.241-1.246 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.012-4.947.072-1.276.06-2.687.334-3.678 1.325-.991.991-1.265 2.402-1.325 3.678-.06 1.28-.072 1.688-.072 4.947s.012 3.667.072 4.947c.06 1.276.334 2.687 1.325 3.678.991.991 2.402 1.265 3.678 1.325 1.28.06 1.688.072 4.947.072s3.667-.012 4.947-.072c1.276-.06 2.687-.334 3.678-1.325.991-.991 1.265-2.402 1.325-3.678.06-1.28.072-1.688.072-4.947s-.012-3.667-.072-4.947c-.06-1.276-.334-2.687-1.325-3.678-.991-.991-2.402-1.265-3.678-1.325-1.28-.06-1.688-.072-4.947-.072zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="https://twitter.com/@AdewaleSun62296" target="_blank" title="Twitter" aria-label="Twitter" class="social-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557a9.93 9.93 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.555-2.005.959-3.127 1.184a4.916 4.916 0 0 0-8.38 4.482c-4.083-.205-7.697-2.162-10.125-5.144a4.822 4.822 0 0 0-.666 2.475c0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084c.627 1.956 2.444 3.377 4.6 3.418a9.867 9.867 0 0 1-6.102 2.104c-.396 0-.788-.023-1.175-.069a13.945 13.945 0 0 0 7.548 2.212c9.058 0 14.009-7.513 14.009-14.009 0-.213-.005-.425-.014-.636a10.025 10.025 0 0 0 2.459-2.548z"/></svg>
+      </a>
+      <a href="mailto:sundayrichardadewale@gmail.com" title="Gmail" aria-label="Gmail" class="social-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 13.065l-11.99-7.065v14c0 1.104.896 2 2 2h19.99c1.104 0 2-.896 2-2v-14l-11.99 7.065zm11.99-9.065c0-1.104-.896-2-2-2h-19.99c-1.104 0-2 .896-2 2v.217l12 7.083 11.99-7.083v-.217z"/></svg>
+      </a>
+    </div>
+  </div>
+  <section style="margin-top:2rem;text-align:center;">
+    <h2>Contact Us</h2>
+    <div style="display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem;">
+      <a href="https://wa.me/2349068060852" target="_blank" title="WhatsApp" style="color:#25D366;font-size:2rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.678 4.607 1.963 6.563L4 29l7.625-2.463A12.96 12.96 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.963 0-3.857-.537-5.5-1.563l-.393-.236-4.5 1.453 1.5-4.393-.256-.406C6.537 18.857 6 16.963 6 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.5-7.5c-.303-.15-1.793-.885-2.07-.986-.277-.102-.479-.15-.68.15-.202.299-.78.986-.956 1.188-.176.201-.352.225-.654.075-.303-.15-1.279-.472-2.438-1.504-.902-.803-1.51-1.793-1.688-2.096-.176-.301-.019-.464.132-.614.135-.134.303-.352.454-.528.151-.176.202-.301.303-.502.101-.201.05-.377-.025-.528-.075-.15-.68-1.638-.931-2.244-.245-.59-.494-.509-.68-.519-.176-.009-.377-.011-.578-.011-.201 0-.528.075-.805.377-.277.301-1.057 1.033-1.057 2.522 0 1.489 1.083 2.927 1.233 3.131.151.201 2.134 3.264 5.178 4.445.724.312 1.288.499 1.729.638.726.232 1.387.199 1.909.121.583-.086 1.793-.732 2.047-1.439.254-.707.254-1.313.178-1.439-.075-.126-.277-.201-.58-.352z"/></svg>
+        WhatsApp NG
+      </a>
+      <a href="https://wa.me/18305077034" target="_blank" title="WhatsApp" style="color:#25D366;font-size:2rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.678 4.607 1.963 6.563L4 29l7.625-2.463A12.96 12.96 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.963 0-3.857-.537-5.5-1.563l-.393-.236-4.5 1.453 1.5-4.393-.256-.406C6.537 18.857 6 16.963 6 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.5-7.5c-.303-.15-1.793-.885-2.07-.986-.277-.102-.479-.15-.68.15-.202.299-.78.986-.956 1.188-.176.201-.352.225-.654.075-.303-.15-1.279-.472-2.438-1.504-.902-.803-1.51-1.793-1.688-2.096-.176-.301-.019-.464.132-.614.135-.134.303-.352.454-.528.151-.176.202-.301.303-.502.101-.201.05-.377-.025-.528-.075-.15-.68-1.638-.931-2.244-.245-.59-.494-.509-.68-.519-.176-.009-.377-.011-.578-.011-.201 0-.528.075-.805.377-.277.301-1.057 1.033-1.057 2.522 0 1.489 1.083 2.927 1.233 3.131.151.201 2.134 3.264 5.178 4.445.724.312 1.288.499 1.729.638.726.232 1.387.199 1.909.121.583-.086 1.793-.732 2.047-1.439.254-.707.254-1.313.178-1.439-.075-.126-.277-.201-.58-.352z"/></svg>
+        WhatsApp US
+      </a>
+    </div>
+    <div style="max-width:520px;margin:2.5rem auto 0 auto;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(11,94,215,0.08);padding:2rem 1.2rem;text-align:center;">
+      <h3 style="color:#0b5ed7;margin-bottom:1rem;">Payment Options</h3>
+      <div style="text-align:left;margin-bottom:1.2rem;">
+        <span style="display:inline-flex;align-items:center;gap:0.5rem;font-size:1.2rem;color:#0b5ed7;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1M2 7h20M2 7v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7M6 17v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="#0b5ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <strong>Bank Transfer & Online Banking:</strong>
+        </span><br>
+        <strong>Opay:</strong><br>
+        Account Name: ADE-RICHHY BRANDING<br>
+        Account Number: 9068060852<br>
+        <strong>Moniepoint:</strong><br>
+        Account Name: ADE-RICHHY BRANDING<br>
+        Account Number: 9068060852<br>
+        <small>You can pay via your bank's mobile app or online banking using any of the account details above.</small>
+      </div>
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin-bottom:1.2rem;">
+        <input type="hidden" name="business" value="your-paypal-email@example.com">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="item_name" value="Branding Service">
+        <input type="hidden" name="amount" value="50.00">
+        <input type="hidden" name="currency_code" value="USD">
+        <button type="submit" style="background:#0b5ed7;color:#fff;padding:0.7rem 2rem;border-radius:8px;border:none;font-weight:600;cursor:pointer;margin-top:0.5rem;">
+          Pay with PayPal
+        </button>
+      </form>
+      <div style="text-align:left;margin-bottom:1.2rem;">
+        <strong>Bitcoin:</strong><br>
+        Wallet Address: <span style="font-family:monospace;">bc1qw30fu9gha6rtx2dlwfa4ljkfp66w9d3lfmfqey</span><br>
+        <small>Send payment and email your transaction ID to <a href="mailto:yourbrand@gmail.com" style="color:#0b5ed7;">sundayrichardadewale@gmail.com</a></small>
+      </div>
+    </div>
+  </section>
+  <footer style="background:#0b5ed7;color:#fff;padding:2rem 0;margin-top:3rem;text-align:center;">
+    <div style="max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
+      <div style="flex:1;min-width:220px;text-align:left;">
+        <h3 style="margin-bottom:0.5rem;">ADE-RICHHY BRANDING</h3>
+        <small>&copy; 2025 All rights reserved.</small>
+      </div>
+      <div style="flex:1;min-width:220px;text-align:center;">
+        <span>Contact:</span><br>
+        <a href="mailto:yourbrand@gmail.com" style="color:#fff;text-decoration:underline;">sundayrichardadewale@gmail.com</a><br>
+        <a href="https://wa.me/2349068060852" target="_blank" title="WhatsApp" style="color:#25D366;font-size:1.5rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.3rem;">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.678 4.607 1.963 6.563L4 29l7.625-2.463A12.96 12.96 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.963 0-3.857-.537-5.5-1.563l-.393-.236-4.5 1.453 1.5-4.393-.256-.406C6.537 18.857 6 16.963 6 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.5-7.5c-.303-.15-1.793-.885-2.07-.986-.277-.102-.479-.15-.68.15-.202.299-.78.986-.956 1.188-.176.201-.352.225-.654.075-.303-.15-1.279-.472-2.438-1.504-.902-.803-1.51-1.793-1.688-2.096-.176-.301-.019-.464.132-.614.135-.134.303-.352.454-.528.151-.176.202-.301.303-.502.101-.201.05-.377-.025-.528-.075-.15-.68-1.638-.931-2.244-.245-.59-.494-.509-.68-.519-.176-.009-.377-.011-.578-.011-.201 0-.528.075-.805.377-.277.301-1.057 1.033-1.057 2.522 0 1.489 1.083 2.927 1.233 3.131.151.201 2.134 3.264 5.178 4.445.724.312 1.288.499 1.729.638.726.232 1.387.199 1.909.121.583-.086 1.793-.732 2.047-1.439.254-.707.254-1.313.178-1.439-.075-.126-.277-.201-.58-.352z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div style="flex:1;min-width:500px;">
+        <span >Payment Options:</span><br>
+        <span style="display:inline-flex;align-items:center;gap:0.5rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1M2 7h20M2 7v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7M6 17v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#003087"/><path d="M23.5 11.5c-.2-.2-.5-.2-.7 0l-7.3 7.3-3.3-3.3c-.2-.2-.5-.2-.7 0s-.2.5 0 .7l3.7 3.7c.2.2.5.2.7 0l7.7-7.7c.2-.2.2-.5 0-.7z" fill="#fff"/></svg>
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#f7931a"/><path d="M21.5 13.5c0-2.2-1.8-4-4-4s-4 1.8-4 4c0 1.7 1.1 3.1 2.7 3.7v2.3h2.6v-2.3c1.6-.6 2.7-2 2.7-3.7z" fill="#fff"/></svg>
+        </span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Show success or error message if redirected
+    if(window.location.search.includes('success=1')) {
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successMessage').style.display = 'block';
+    }
+    if(window.location.search.includes('error=1')) {
+      document.getElementById('errorMessage').style.display = 'block';
+    }
+
+    // Rating System
+    document.addEventListener('DOMContentLoaded', function() {
+      const stars = document.querySelectorAll('.star-btn');
+      let selectedRating = 0;
+
+      stars.forEach(star => {
+        star.addEventListener('mouseover', function() {
+          const rating = this.dataset.rating;
+          highlightStars(rating);
+        });
+
+        star.addEventListener('mouseout', function() {
+          highlightStars(selectedRating);
+        });
+
+        star.addEventListener('click', function() {
+          selectedRating = this.dataset.rating;
+          highlightStars(selectedRating);
+          document.querySelector('.rate-note').textContent = `You rated us ${selectedRating} star${selectedRating > 1 ? 's' : ''}!`;
+          document.getElementById('rateSuccess').style.display = 'block';
+          
+          // Disable all stars after rating
+          stars.forEach(s => {
+            s.style.pointerEvents = 'none';
+            s.classList.add('rated');
+          });
+        });
+      });
+
+      function highlightStars(rating) {
+        stars.forEach(star => {
+          const starRating = star.dataset.rating;
+          star.style.color = starRating <= rating ? '#FFB400' : '#ddd';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
